@@ -3,228 +3,745 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comunidad de Fe Mérida - Enlaces</title>
+    <title>Comunidad de Fe Mérida — Conectar, Crecer y Servir</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
+    <!-- FontAwesome Icons CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         navy: {
-                            900: '#0b1120',
-                            800: '#0d1424',
-                            700: '#152038',
+                            DEFAULT: '#0b1329',
+                            light: '#132042',
+                            card: '#101a35'
                         },
-                        cream: {
-                            100: '#f4f5ec',
-                            200: '#e5e8d8',
+                        gold: {
+                            DEFAULT: '#e2aa4b',
+                            bright: '#f2be63',
+                            soft: '#fff6e3',
+                            deep: '#7c4d06'
                         },
-                        brandGreen: '#4d6046',
+                        coral: {
+                            DEFAULT: '#e06d46',
+                            soft: '#fff0eb',
+                            deep: '#8a3215'
+                        },
+                        royal: {
+                            DEFAULT: '#2558b8',
+                            soft: '#eaf0fc',
+                            deep: '#143678'
+                        }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif']
                     }
                 }
             }
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
-            background-color: #0d1424;
-            color: #ffffff;
             font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        .btn-hover-effect {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .btn-hover-effect:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
-        }
-        .btn-hover-effect:active {
-            transform: translateY(0);
+            background-color: #0b1329;
+            color: #ffffff;
+            overflow-x: hidden;
         }
 
-        /* Estilos del Logo con fallback por si no carga la imagen local */
-        .logo-container {
-            width: 80px;
-            height: 80px;
+        /* Fondo con profundidad e iluminación cálida/azul como en el diseño */
+.hero-glow {
+    background-color: #0b1329;
+    background-image:
+        radial-gradient(circle at 85% 12%, rgba(226, 170, 75, 0.42) 0%, rgba(224, 109, 70, 0.18) 28%, rgba(11, 19, 41, 0) 60%),
+        radial-gradient(circle at 12% 18%, rgba(37, 88, 184, 0.35) 0%, rgba(11, 19, 41, 0) 55%),
+        radial-gradient(circle at 18% 58%, rgba(224, 109, 70, 0.28) 0%, rgba(226, 170, 75, 0.10) 30%, rgba(11, 19, 41, 0) 60%),
+        radial-gradient(circle at 82% 85%, rgba(224, 109, 70, 0.32) 0%, rgba(226, 170, 75, 0.12) 32%, rgba(11, 19, 41, 0) 62%);
+    background-repeat: no-repeat;
+}
+
+        /* Círculo del logo */
+        .logo-circle {
+            width: 124px;
+            height: 124px;
             border-radius: 50%;
-            overflow: hidden;
+            background-color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #f8f6f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow:
+                0 14px 34px rgba(0, 0, 0, 0.45),
+                0 0 0 5px rgba(226, 170, 75, 0.35),
+                0 0 38px rgba(226, 170, 75, 0.22);
             flex-shrink: 0;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .logo-circle:hover {
+            transform: scale(1.04);
         }
 
-        .logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform: scale(1.05);
+        /* Botones circulares de redes sociales */
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            color: #0b1329;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2px solid rgba(226, 170, 75, 0.55);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+        }
+        .social-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            background-color: #fff6e3;
+            border-color: #e2aa4b;
+            color: #0b1329;
+            box-shadow: 0 10px 22px rgba(226, 170, 75, 0.25);
         }
 
-        /* Clases corregidas para el carrusel de eventos */
-        .event-slide {
-            display: none;
+        /* Botones de acceso rápido estilo píldora blanca */
+        .action-btn {
+            background-color: #ffffff;
+            color: #0b1329;
+            border: 1px solid #e2e8f0;
+            transition: all 0.25s ease;
         }
-        .event-slide.active {
-            display: block;
-            animation: fadeIn 0.3s ease-in-out;
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background-color: #fffdf9;
+            border-color: #e2aa4b;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        /* Tarjetas de eventos y grupos */
+        .event-card, .group-card {
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .event-card:hover, .group-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
+        }
+
+        /* Animación de entrada de modales */
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-panel {
+            animation: modalPop 0.22s ease-out forwards;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center px-4 py-6">
+<body class="min-h-screen hero-glow flex flex-col">
 
-    <!-- Contenedor principal estilo móvil -->
-    <main class="w-full max-w-md mx-auto flex flex-col gap-6">
+    <!-- Navegación superior -->
+    <nav class="sticky top-0 z-40 bg-[#0b1329]/90 backdrop-blur-md border-b border-white/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <a href="#" class="font-display font-bold text-white tracking-wide flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-full bg-white text-navy flex items-center justify-center text-xs font-extrabold shrink-0 border-2 border-gold shadow overflow-hidden">
+                    <img src="logo.png" alt="CDF" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">CDF</span>
+                </span>
+                <span class="text-sm sm:text-base truncate">Comunidad de Fe Mérida</span>
+            </a>
+            <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-200 shrink-0">
+                <a href="#eventos" class="hover:text-gold-bright transition">Eventos</a>
+                <a href="#grupos" class="hover:text-gold-bright transition">Grupos Pequeños</a>
+                <a href="#info" class="hover:text-gold-bright transition">Información</a>
+            </div>
+            <button type="button" onclick="openModal('contactModal')" class="text-xs sm:text-sm font-bold bg-gold hover:bg-gold-bright text-navy px-4 py-2 rounded-full transition shadow-md shrink-0">
+                Contáctanos
+            </button>
+        </div>
+    </nav>
 
-        <!-- Encabezado con Título y Logo -->
-        <header class="w-full flex justify-between items-center pt-2">
-            <h2 class="text-base font-medium text-slate-300 tracking-wide">Eventos próximos</h2>
-            
-            <div class="logo-container">
-                <!-- IMPORTANTE: Asegúrate de que tu imagen se llame exactamente 'logo.png' y esté en la misma carpeta -->
-                <img src="logo.png" alt="Logo Comunidad de Fe" class="logo-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#0d1424;font-size:10px;font-weight:bold;\'>CDF</span>';">
+    <!-- Contenido Principal -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+        <!-- 1. ENCABEZADO / HERO -->
+        <header class="pt-2 sm:pt-4">
+            <div class="flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-8">
+                <!-- Textos de bienvenida -->
+                <div class="text-center md:text-left max-w-xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral text-white text-xs font-bold tracking-wider uppercase mb-5 shadow-md">
+                        <i class="fa-solid fa-sun text-[11px]"></i> Bienvenido a casa
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4">
+                        Un lugar para <span class="text-gold-bright">conectar</span>, crecer y servir
+                    </h1>
+                    <p class="text-slate-100 text-base sm:text-lg leading-relaxed mb-7">
+                        Somos Comunidad de Fe Mérida: Nuestra misión es dar gloria a Dios haciendo discípulos de Cristo, creando una comunidad de familias transformadas por el Evangelio para crear un impacto en Mérida y sus alrededores. Nos alegra que estés aquí; siempre hay un lugar para ti.
+                    </p>
+
+                    <!-- Botones rápidos + Redes sociales -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <a href="#grupos" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-bright text-navy font-extrabold px-5 py-3 rounded-2xl text-sm transition shadow-lg">
+                            Conoce los grupos <i class="fa-solid fa-arrow-down text-xs text-navy"></i>
+                        </a>
+                        <div class="flex items-center gap-2.5 pl-1">
+                            <a href="https://instagram.com/cdfmerida" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/comunidaddefemerida" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-btn">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logo circular -->
+                <div class="flex flex-col items-center md:items-end gap-3 shrink-0">
+                    <div class="logo-circle" title="Comunidad de Fe Mérida">
+                        <img src="logo.png" alt="Logo Comunidad de Fe" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden font-display text-navy font-extrabold text-xl tracking-wider">CDF</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-gold-bright text-center md:text-right">
+                        Domingos · 12:30 PM
+                    </p>
+                </div>
             </div>
         </header>
 
-        <!-- Sección de Eventos Próximos con Carrusel de 3 Elementos y Flechas -->
-        <section class="w-full relative px-6">
-            
-            <div class="relative w-full">
-                <!-- EVENTO 1: ADVIENTO -->
-                <div class="event-slide active bg-gradient-to-b from-[#222428] to-[#121316] text-white rounded-2xl p-6 shadow-2xl border border-white/10 relative overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] font-bold text-amber-200/90 tracking-wider uppercase bg-amber-500/20 px-2.5 py-1 rounded-full border border-amber-500/30">
-                                EVENTO ACTUAL (1/2)
-                            </span>
-                            <span class="text-xs text-slate-400 font-medium">Nueva serie</span>
-                        </div>
-                        <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3 leading-tight">
-                            ADVIENTO
-                        </h3>
-                        <div class="space-y-1.5 pt-2 border-t border-white/10 text-slate-300 text-sm font-medium">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-regular fa-clock text-amber-400 text-xs w-4"></i>
-                                <span>Domingos 12:30 hrs</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-location-dot text-amber-400 text-xs w-4"></i>
-                                <span>Comunidad de Fe — Mérida</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- EVENTO 2: Gran Posada -->
-                <div class="event-slide rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#121316] relative">
-                    <div class="absolute top-3 left-3 z-10">
-                        <span class="text-[10px] font-bold text-amber-200 tracking-wider uppercase bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-                            EVENTO ESPECIAL (2/2)
-                        </span>
-                    </div>
-                    <!-- IMPORTANTE: Asegúrate de que tu imagen se llame exactamente 'posada.jpeg' y esté en la misma carpeta -->
-                    <img src="posada.jpeg" alt="Gran Posada" class="w-full h-auto object-cover rounded-2xl block max-h-[480px] mx-auto">
-                </div>
+        <!-- 2. SECCIÓN DE EVENTOS PRÓXIMOS -->
+        <section id="eventos" class="scroll-mt-24">
+            <div class="mb-6">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Eventos próximos</h2>
+                <p class="text-slate-200 text-sm mt-1">Acompáñanos en nuestra serie actual y próximas actividades especiales.</p>
             </div>
 
-            <!-- Botones de Flecha Izquierda y Derecha (Funcionando perfectamente) -->
-            <button type="button" onclick="prevEvent()" aria-label="Evento anterior" class="absolute -left-2 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg border border-white/20 transition-all z-20 cursor-pointer">
-                <i class="fa-solid fa-chevron-left text-sm"></i>
-            </button>
-            <button type="button" onclick="nextEvent()" aria-label="Siguiente evento" class="absolute -right-2 top-1/2 -translate-y-1/2 bg-black/80 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg border border-white/20 transition-all z-20 cursor-pointer">
-                <i class="fa-solid fa-chevron-right text-sm"></i>
-            </button>
-
+            <!-- Contenedor de tarjetas de eventos (solo lectura, administrado desde el código fuente) -->
+            <div id="eventsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+            </div>
         </section>
 
-        <!-- Redes Sociales (Botones Circulares) -->
-        <section class="w-full flex justify-center items-center gap-5">
-            <a href="https://instagram.com/cdfmerida" target="_blank" rel="noopener noreferrer" 
-               aria-label="Instagram"
-               class="w-12 h-12 rounded-full bg-cream-100 hover:bg-white text-navy-900 flex items-center justify-center text-xl btn-hover-effect shadow-lg">
-                <i class="fa-brands fa-instagram text-[#334155]"></i>
-            </a>
-            <a href="https://www.facebook.com/comunidaddefemerida" target="_blank" rel="noopener noreferrer" 
-               aria-label="Facebook"
-               class="w-12 h-12 rounded-full bg-cream-100 hover:bg-white text-navy-900 flex items-center justify-center text-xl btn-hover-effect shadow-lg">
-                <i class="fa-brands fa-facebook-f text-[#334155]"></i>
-            </a>
+        <!-- 3. SECCIÓN DE GRUPOS PEQUEÑOS -->
+        <section id="grupos" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal text-white text-xs font-bold uppercase tracking-wider mb-3 shadow-md">
+                    <i class="fa-solid fa-people-group"></i> Vida en Comunidad
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Grupos Pequeños</h2>
+                <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+                    Creemos que la fe crece mejor en comunidad. Nuestros grupos pequeños son espacios cercanos donde compartimos la Palabra, oramos unos por otros y formamos amistades genuinas en Mérida.
+                </p>
+            </div>
+
+            <!-- Cuadrícula de tarjetas de grupos -->
+            <div id="groupsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Las tarjetas de grupos se renderizan dinámicamente con JavaScript -->
+            </div>
         </section>
 
-        <!-- Botones Principales de Enlaces -->
-        <section class="w-full flex flex-col gap-3.5">
-            <a href="https://maps.app.goo.gl/9v2Kxp7umbtyd3sLA" target="_blank" rel="noopener noreferrer" 
-               class="w-full bg-white hover:bg-slate-50 text-navy-900 font-semibold px-6 py-4 rounded-xl flex items-center justify-between btn-hover-effect shadow-md border border-slate-100">
-                <span class="text-base text-slate-800 font-semibold">Ubicación</span>
-                <i class="fa-solid fa-location-dot text-brandGreen text-lg"></i>
-            </a>
+        <!-- 4. ACCESOS RÁPIDOS / INFORMACIÓN -->
+        <section id="info" class="scroll-mt-24">
+            <div class="max-w-xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Información y Accesos Rápidos</h2>
+                    <p class="text-slate-200 text-sm mt-1">Todo lo que necesitas para visitarnos o ponerte en contacto con Comunidad de Fe Mérida.</p>
+                </div>
 
-            <a href="https://comunidaddefe.com.mx" target="_blank" rel="noopener noreferrer" 
-               class="w-full bg-white hover:bg-slate-50 text-navy-900 font-semibold px-6 py-4 rounded-xl flex items-center justify-between btn-hover-effect shadow-md border border-slate-100">
-                <span class="text-base text-slate-800 font-semibold">Sitio web</span>
-                <i class="fa-solid fa-globe text-brandGreen text-lg"></i>
-            </a>
+                <!-- Botones sociales centrados -->
+                <div class="flex justify-center items-center gap-4 mb-6">
+                    <a href="https://instagram.com/cdfmerida" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/comunidaddefemerida" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-btn">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
 
-            <a href="https://wa.me/529992154401" target="_blank" rel="noopener noreferrer" 
-               class="w-full bg-white hover:bg-slate-50 text-navy-900 font-semibold px-6 py-4 rounded-xl flex items-center justify-between btn-hover-effect shadow-md border border-slate-100">
-                <span class="text-base text-slate-800 font-semibold">Contacto</span>
-                <i class="fa-regular fa-envelope text-brandGreen text-lg"></i>
-            </a>
+                <!-- Las 3 barras blancas con íconos en tonos del logo -->
+                <div class="space-y-3.5">
+                    <button type="button" onclick="openModal('locationModal')" class="action-btn w-full py-4 px-6 rounded-2xl flex items-center justify-between font-bold text-sm sm:text-base shadow-md">
+                        <span>Ubicación</span>
+                        <span class="w-9 h-9 rounded-xl bg-coral-soft text-coral-deep flex items-center justify-center border border-coral/30">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </span>
+                    </button>
+
+                    <button type="button" onclick="openModal('websiteModal')" class="action-btn w-full py-4 px-6 rounded-2xl flex items-center justify-between font-bold text-sm sm:text-base shadow-md">
+                        <span>Sitio web / Recursos</span>
+                        <span class="w-9 h-9 rounded-xl bg-royal-soft text-royal-deep flex items-center justify-center border border-royal/30">
+                            <i class="fa-solid fa-globe text-lg"></i>
+                        </span>
+                    </button>
+
+                    <button type="button" onclick="openModal('contactModal')" class="action-btn w-full py-4 px-6 rounded-2xl flex items-center justify-between font-bold text-sm sm:text-base shadow-md">
+                        <span>Contacto</span>
+                        <span class="w-9 h-9 rounded-xl bg-gold-soft text-gold-deep flex items-center justify-center border border-gold/40">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
         </section>
-
-        <!-- Pie de página -->
-        <footer class="text-center text-xs text-slate-500 py-2">
-            <p>© <span id="year"></span> Comunidad de Fe Mérida</p>
-        </footer>
 
     </main>
 
-    <!-- Script de control para el carrusel de eventos -->
+    <!-- Footer -->
+    <footer class="border-t border-white/15 mt-10 py-8 px-4 text-center text-xs sm:text-sm text-slate-200">
+        <p class="font-semibold text-white">Comunidad de Fe Mérida · Un lugar para conectar, crecer y servir.</p>
+        <p class="mt-1 text-slate-300">© <span id="currentYear"></span> Comunidad de Fe Mérida. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ==================== MODALES ==================== -->
+
+    <!-- Modal: Detalle / Unirme a Grupo Pequeño -->
+    <div id="groupModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="modal-panel bg-navy-light border border-white/20 w-full max-w-md rounded-3xl p-6 text-slate-100 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('groupModal')" class="absolute top-4 right-4 text-slate-200 hover:text-white text-lg p-1" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-3">
+                <div id="groupModalIcon" class="w-12 h-12 rounded-2xl bg-gold-soft text-gold-deep flex items-center justify-center text-xl shrink-0 border border-gold/40"></div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-bright">Grupo Pequeño</span>
+                    <h3 id="groupModalName" class="font-display text-xl font-bold text-white leading-tight"></h3>
+                </div>
+            </div>
+
+            <p id="groupModalDesc" class="text-slate-100 text-sm leading-relaxed mb-4"></p>
+
+            <div class="bg-[#0b1329] border border-white/15 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm mb-5">
+                <div class="flex items-center gap-2.5 text-white">
+                    <i class="fa-regular fa-clock text-gold-bright w-4 text-center"></i>
+                    <span id="groupModalSchedule"></span>
+                </div>
+                <div class="flex items-center gap-2.5 text-white">
+                    <i class="fa-solid fa-location-dot text-coral text-center w-4"></i>
+                    <span id="groupModalLocation"></span>
+                </div>
+                <div class="flex items-center gap-2.5 text-white">
+                    <i class="fa-regular fa-user text-gold-bright w-4 text-center"></i>
+                    <span id="groupModalLeader"></span>
+                </div>
+            </div>
+
+            <h4 class="font-display font-bold text-sm text-white mb-2.5">Solicitar unirme / Escribir al líder</h4>
+            <form onsubmit="handleGroupJoin(event)" class="space-y-3">
+                <input type="text" id="joinName" required placeholder="Tu nombre completo" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <input type="tel" id="joinPhone" required placeholder="WhatsApp o correo electrónico" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <textarea id="joinMsg" rows="2" placeholder="¿Tienes alguna pregunta? (opcional)" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
+                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg">
+                    Enviar solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Ubicación -->
+    <div id="locationModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="modal-panel bg-navy-light border border-white/20 w-full max-w-sm rounded-3xl p-6 text-slate-100 shadow-2xl relative">
+            <button type="button" onclick="closeModal('locationModal')" class="absolute top-4 right-4 text-slate-200 hover:text-white text-lg p-1" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral-deep flex items-center justify-center text-2xl mb-3 border border-coral/30">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Comunidad de Fe Mérida</h3>
+            <p class="text-slate-100 text-sm mb-4">Av. Cámara de Comercio #334, 2° piso (Arriba del Súper Pizza), Mérida, Yucatán.</p>
+
+            <div class="w-full h-36 bg-[#0b1329] rounded-2xl mb-4 flex flex-col items-center justify-center border border-white/15 px-4 text-center">
+                <i class="fa-solid fa-location-dot text-coral text-3xl mb-1.5 animate-bounce"></i>
+                <p class="text-xs font-semibold text-white">Av. Cámara de Comercio #334, 2° piso</p>
+                <p class="text-xs text-gold-bright mt-0.5">Domingos · 12:30 PM</p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/9v2Kxp7umbtyd3sLA" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition">
+                Abrir en Google Maps
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal: Sitio Web / Recursos -->
+    <div id="websiteModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="modal-panel bg-navy-light border border-white/20 w-full max-w-sm rounded-3xl p-6 text-slate-100 shadow-2xl relative">
+            <button type="button" onclick="closeModal('websiteModal')" class="absolute top-4 right-4 text-slate-200 hover:text-white text-lg p-1" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-royal-soft text-royal-deep flex items-center justify-center text-2xl mb-3 border border-royal/30">
+                <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Sitio Web Oficial</h3>
+            <p class="text-slate-100 text-sm mb-5">Visita <span class="text-gold-bright font-semibold underline">comunidaddefe.com.mx</span> y nuestras redes oficiales.</p>
+
+            <div class="space-y-2.5">
+                <a href="https://comunidaddefe.com.mx" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-[#0b1329] hover:bg-royal/30 rounded-xl transition border border-white/15 text-white">
+                    <span class="text-sm font-medium flex items-center gap-2.5">
+                        <i class="fa-solid fa-house text-gold-bright"></i> comunidaddefe.com.mx
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300"></i>
+                </a>
+                <a href="https://instagram.com/cdfmerida" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-[#0b1329] hover:bg-royal/30 rounded-xl transition border border-white/15 text-white">
+                    <span class="text-sm font-medium flex items-center gap-2.5">
+                        <i class="fa-brands fa-instagram text-coral"></i> Instagram (@cdfmerida)
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300"></i>
+                </a>
+                <a href="https://www.facebook.com/comunidaddefemerida" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-[#0b1329] hover:bg-royal/30 rounded-xl transition border border-white/15 text-white">
+                    <span class="text-sm font-medium flex items-center gap-2.5">
+                        <i class="fa-brands fa-facebook-f text-gold-bright"></i> Facebook (@comunidaddefemerida)
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Contacto -->
+    <div id="contactModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="modal-panel bg-navy-light border border-white/20 w-full max-w-sm rounded-3xl p-6 text-slate-100 shadow-2xl relative">
+            <button type="button" onclick="closeModal('contactModal')" class="absolute top-4 right-4 text-slate-200 hover:text-white text-lg p-1" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-gold-soft text-gold-deep flex items-center justify-center text-2xl mb-3 border border-gold/40">
+                <i class="fa-regular fa-envelope"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Contacto Directo</h3>
+            <p class="text-slate-100 text-sm mb-4">¿Necesitas oración o tienes alguna duda? Escríbenos por WhatsApp o déjanos un mensaje.</p>
+
+            <a href="https://wa.me/529992154401" target="_blank" rel="noopener noreferrer" class="w-full mb-4 bg-white hover:bg-gold-soft text-navy font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow">
+                <i class="fa-brands fa-whatsapp text-lg text-royal-deep"></i> Chatear por WhatsApp
+            </a>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-3">
+                <input type="text" placeholder="Tu nombre" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <input type="email" placeholder="Correo electrónico o WhatsApp" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <textarea placeholder="¿Cómo podemos ayudarte o por qué podemos orar?" rows="3" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
+                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg">
+                    Enviar mensaje
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy-light text-white px-5 py-3 rounded-full shadow-2xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 z-50 border border-gold/60 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-gold-bright"></i>
+        <span id="toastText">Notificación</span>
+    </div>
+
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        // ==================== DATOS INICIALES ====================
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.event-slide');
+        // Lista de eventos (solo se modifica aquí en el código fuente)
+        const eventsData = [
+            {
+                id: 1,
+                tag: 'SERIE ACTUAL',
+                title: 'ADVIENTO',
+                date: 'Domingos · 12:30 hrs',
+                place: 'Comunidad de Fe — Mérida',
+                description: 'Nueva serie dominical en Comunidad de Fe Mérida. Te esperamos este domingo a las 12:30 hrs.',
+                accent: 'coral'
+            }
+        ];
 
-        function showSlide(index) {
-            slides.forEach((slide, i) => {
-                slide.classList.remove('active');
-                if (i === index) {
-                    slide.classList.add('active');
-                }
+        // Lista de grupos pequeños y reuniones en Comunidad de Fe Mérida
+        const groupsData = [
+            {
+                id: 'oracion',
+                name: 'Oración',
+                badge: 'Intercesión',
+                icon: 'fa-solid fa-hands-praying',
+                accent: 'coral',
+                shortDesc: 'Un tiempo dedicado a buscar juntos la presencia de Dios y orar unos por otros, por nuestras familias y por nuestra ciudad.',
+                schedule: 'Martes · 18:00 hrs',
+                location: 'Av. Cámara de Comercio #334, 2° piso (Arriba del Súper Pizza)',
+                leader: 'Equipo de Oración · Comunidad de Fe Mérida'
+            },
+            {
+                id: 'mujeres',
+                name: 'Mujeres',
+                badge: 'Conexión Femenina',
+                icon: 'fa-solid fa-spa',
+                accent: 'gold',
+                shortDesc: 'Tiempos de convivencia, palabra y apoyo mutuo para mujeres que desean caminar con fe, paz y propósito.',
+                schedule: 'Miércoles · 18:00 hrs',
+                location: 'Comunidad de Fe — Mérida',
+                leader: 'Ministerio de Mujeres · CDF Mérida'
+            },
+            {
+                id: 'recuperacion',
+                name: 'Celebremos la Recuperación',
+                badge: 'Apoyo y Restauración',
+                icon: 'fa-solid fa-heart-pulse',
+                accent: 'royal',
+                shortDesc: 'Un espacio seguro y confidencial basado en principios bíblicos para encontrar sanidad, libertad y restauración en comunidad.',
+                schedule: 'Viernes · 19:00 hrs',
+                location: 'Av. Cámara de Comercio #334, 2° piso (Arriba del Súper Pizza)',
+                leader: 'Equipo Celebremos la Recuperación · CDF Mérida'
+            },
+            {
+                id: 'varones',
+                name: 'Varones',
+                badge: 'Hermandad',
+                icon: 'fa-solid fa-shield-halved',
+                accent: 'royal',
+                shortDesc: 'Crecemos juntos como hombres íntegros que aman a Dios, sirven a su familia y bendicen nuestra ciudad.',
+                schedule: 'Sábados · 8:00 hrs',
+                location: 'Comunidad de Fe — Mérida',
+                leader: 'Ministerio de Varones · CDF Mérida'
+            },
+            {
+                id: 'fundamentos',
+                name: 'Curso Fundamentos',
+                badge: 'Discipulado',
+                icon: 'fa-solid fa-book-bible',
+                accent: 'gold',
+                shortDesc: 'Fortalece las bases de tu fe cristiana y conoce los principios esenciales para caminar con Cristo día a día.',
+                schedule: 'Domingos · 10:30 a.m.',
+                location: 'Av. Cámara de Comercio #334, 2° piso (Arriba del Súper Pizza)',
+                leader: 'Equipo de Enseñanza · CDF Mérida'
+            },
+            {
+                id: 'servicio',
+                name: 'Servicio Dominical',
+                badge: 'Reunión Principal',
+                icon: 'fa-solid fa-church',
+                accent: 'coral',
+                shortDesc: 'Nuestra reunión semanal de adoración, enseñanza bíblica y comunión para toda la familia. ¡Siempre hay un lugar para ti!',
+                schedule: 'Domingos · 12:30 p.m.',
+                location: 'Av. Cámara de Comercio #334, 2° piso (Arriba del Súper Pizza)',
+                leader: 'Comunidad de Fe Mérida'
+            }
+        ];
+
+        const accentStyles = {
+            coral: {
+                badge: 'bg-coral text-white',
+                iconBox: 'bg-coral-soft text-coral-deep border-coral/30',
+                metaText: 'text-coral-deep',
+                scheduleBox: 'bg-coral-soft border-coral/25 text-slate-900',
+                shareBtn: 'text-coral-deep hover:text-navy'
+            },
+            gold: {
+                badge: 'bg-gold text-navy',
+                iconBox: 'bg-gold-soft text-gold-deep border-gold/40',
+                metaText: 'text-gold-deep',
+                scheduleBox: 'bg-gold-soft border-gold/30 text-slate-900',
+                shareBtn: 'text-gold-deep hover:text-navy'
+            },
+            royal: {
+                badge: 'bg-royal text-white',
+                iconBox: 'bg-royal-soft text-royal-deep border-royal/30',
+                metaText: 'text-royal-deep',
+                scheduleBox: 'bg-royal-soft border-royal/25 text-slate-900',
+                shareBtn: 'text-royal-deep hover:text-navy'
+            }
+        };
+
+        let currentGroupSelected = null;
+
+        // ==================== RENDERIZADO ====================
+
+        function renderEvents() {
+            const container = document.getElementById('eventsContainer');
+            container.innerHTML = '';
+
+            eventsData.forEach(ev => {
+                const st = accentStyles[ev.accent] || accentStyles.coral;
+                const card = document.createElement('article');
+                card.className = 'event-card bg-white text-slate-900 rounded-3xl p-6 shadow-xl flex flex-col justify-between min-h-[270px] border border-slate-200';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold tracking-wider uppercase ${st.badge} px-3 py-1 rounded-full shadow-sm">
+                                ${escapeHtml(ev.tag)}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-extrabold text-navy leading-snug mb-3">
+                            ${escapeHtml(ev.title)}
+                        </h3>
+
+                        <div class="space-y-1.5 text-xs sm:text-sm font-bold ${st.metaText} mb-3">
+                            <p class="flex items-start gap-2">
+                                <i class="fa-regular fa-calendar w-4 text-center mt-0.5 shrink-0"></i>
+                                <span>${escapeHtml(ev.date)}</span>
+                            </p>
+                            <p class="flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot w-4 text-center mt-0.5 shrink-0"></i>
+                                <span>${escapeHtml(ev.place)}</span>
+                            </p>
+                        </div>
+
+                        <p class="text-slate-800 text-sm leading-relaxed">
+                            ${escapeHtml(ev.description)}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 mt-5 border-t border-slate-200 flex items-center justify-between">
+                        <button type="button" onclick="shareEvent(${ev.id})" class="text-xs sm:text-sm font-bold ${st.shareBtn} inline-flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-share-nodes"></i> Compartir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
             });
         }
 
-        function nextEvent() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
+        function renderGroups() {
+            const container = document.getElementById('groupsContainer');
+            container.innerHTML = '';
+
+            groupsData.forEach(group => {
+                const st = accentStyles[group.accent] || accentStyles.gold;
+                const card = document.createElement('article');
+                card.className = 'group-card bg-white text-slate-900 rounded-3xl p-6 flex flex-col justify-between shadow-lg border border-slate-200';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-2xl ${st.iconBox} flex items-center justify-center text-lg border shrink-0">
+                                <i class="${group.icon}"></i>
+                            </div>
+                            <span class="text-[11px] font-bold ${st.badge} px-3 py-1 rounded-full">
+                                ${escapeHtml(group.badge)}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-lg font-extrabold text-navy mb-2">${escapeHtml(group.name)}</h3>
+                        <p class="text-slate-800 text-sm leading-relaxed mb-4">
+                            ${escapeHtml(group.shortDesc)}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="text-xs font-bold flex items-center gap-2 mb-4 ${st.scheduleBox} px-3 py-2.5 rounded-xl border">
+                            <i class="fa-regular fa-clock ${st.metaText}"></i>
+                            <span>${escapeHtml(group.schedule)}</span>
+                        </div>
+
+                        <button type="button" onclick="openGroupModal('${group.id}')" class="w-full bg-navy hover:bg-royal-deep text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow">
+                            Más info / Unirme <i class="fa-solid fa-arrow-right text-xs text-gold-bright"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
         }
 
-        function prevEvent() {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(currentSlide);
+        // ==================== GESTIÓN DE MODALES ====================
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            }
         }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Cerrar modales al hacer clic fuera del panel
+        document.querySelectorAll('[id$="Modal"]').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // Grupos Pequeños: Abrir modal
+        function openGroupModal(groupId) {
+            const group = groupsData.find(g => g.id === groupId);
+            if (!group) return;
+            currentGroupSelected = group;
+
+            document.getElementById('groupModalIcon').innerHTML = `<i class="${group.icon}"></i>`;
+            document.getElementById('groupModalName').innerText = group.name;
+            document.getElementById('groupModalDesc').innerText = group.shortDesc;
+            document.getElementById('groupModalSchedule').innerText = group.schedule;
+            document.getElementById('groupModalLocation').innerText = group.location;
+            document.getElementById('groupModalLeader').innerText = group.leader;
+
+            openModal('groupModal');
+        }
+
+        function handleGroupJoin(event) {
+            event.preventDefault();
+            const name = document.getElementById('joinName').value.trim();
+            const groupName = currentGroupSelected ? currentGroupSelected.name : 'el grupo';
+            event.target.reset();
+            closeModal('groupModal');
+            showToast(`¡Gracias ${name}! Tu solicitud para ${groupName} fue enviada.`);
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            closeModal('contactModal');
+            showToast('¡Mensaje enviado! Nos pondremos en contacto pronto.');
+        }
+
+        function shareEvent(id) {
+            const ev = eventsData.find(item => item.id === id);
+            if (!ev) return;
+            const textToCopy = `${ev.title} — ${ev.date} en ${ev.place}. ${ev.description}`;
+
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = textToCopy;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+
+            showToast('Información del evento copiada');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Inicialización
+        document.getElementById('currentYear').innerText = new Date().getFullYear();
+        renderEvents();
+        renderGroups();
     </script>
 </body>
 </html>
