@@ -57,15 +57,15 @@
         }
 
         /* Fondo con profundidad e iluminación cálida/azul como en el diseño */
-.hero-glow {
-    background-color: #0b1329;
-    background-image:
-        radial-gradient(circle at 85% 12%, rgba(226, 170, 75, 0.42) 0%, rgba(224, 109, 70, 0.18) 28%, rgba(11, 19, 41, 0) 60%),
-        radial-gradient(circle at 12% 18%, rgba(37, 88, 184, 0.35) 0%, rgba(11, 19, 41, 0) 55%),
-        radial-gradient(circle at 18% 58%, rgba(224, 109, 70, 0.28) 0%, rgba(226, 170, 75, 0.10) 30%, rgba(11, 19, 41, 0) 60%),
-        radial-gradient(circle at 82% 85%, rgba(224, 109, 70, 0.32) 0%, rgba(226, 170, 75, 0.12) 32%, rgba(11, 19, 41, 0) 62%);
-    background-repeat: no-repeat;
-}
+        .hero-glow {
+            background-color: #0b1329;
+            background-image:
+                radial-gradient(circle at 85% 12%, rgba(226, 170, 75, 0.42) 0%, rgba(224, 109, 70, 0.18) 28%, rgba(11, 19, 41, 0) 60%),
+                radial-gradient(circle at 12% 18%, rgba(37, 88, 184, 0.35) 0%, rgba(11, 19, 41, 0) 55%),
+                radial-gradient(circle at 18% 58%, rgba(224, 109, 70, 0.28) 0%, rgba(226, 170, 75, 0.10) 30%, rgba(11, 19, 41, 0) 60%),
+                radial-gradient(circle at 82% 85%, rgba(224, 109, 70, 0.32) 0%, rgba(226, 170, 75, 0.12) 32%, rgba(11, 19, 41, 0) 62%);
+            background-repeat: no-repeat;
+        }
 
         /* Círculo del logo */
         .logo-circle {
@@ -337,13 +337,13 @@
                 </div>
             </div>
 
-            <h4 class="font-display font-bold text-sm text-white mb-2.5">Solicitar unirme / Escribir al líder</h4>
+            <h4 class="font-display font-bold text-sm text-white mb-2.5">Solicitar unirme / Escribir por WhatsApp</h4>
             <form onsubmit="handleGroupJoin(event)" class="space-y-3">
                 <input type="text" id="joinName" required placeholder="Tu nombre completo" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
-                <input type="tel" id="joinPhone" required placeholder="WhatsApp o correo electrónico" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
-                <textarea id="joinMsg" rows="2" placeholder="¿Tienes alguna pregunta? (opcional)" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
-                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg">
-                    Enviar solicitud
+                <input type="text" id="joinPhone" required placeholder="Tu WhatsApp o correo para contactarte" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <textarea id="joinMsg" rows="2" placeholder="¿Tienes alguna pregunta o comentario? (opcional)" class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
+                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar solicitud por WhatsApp
                 </button>
             </form>
         </div>
@@ -418,18 +418,18 @@
                 <i class="fa-regular fa-envelope"></i>
             </div>
             <h3 class="font-display text-xl font-bold text-white mb-1">Contacto Directo</h3>
-            <p class="text-slate-100 text-sm mb-4">¿Necesitas oración o tienes alguna duda? Escríbenos por WhatsApp o déjanos un mensaje.</p>
+            <p class="text-slate-100 text-sm mb-4">¿Necesitas oración o tienes alguna duda? Escríbenos por WhatsApp.</p>
 
             <a href="https://wa.me/529992154401" target="_blank" rel="noopener noreferrer" class="w-full mb-4 bg-white hover:bg-gold-soft text-navy font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow">
                 <i class="fa-brands fa-whatsapp text-lg text-royal-deep"></i> Chatear por WhatsApp
             </a>
 
             <form onsubmit="handleContactSubmit(event)" class="space-y-3">
-                <input type="text" placeholder="Tu nombre" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
-                <input type="email" placeholder="Correo electrónico o WhatsApp" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
-                <textarea placeholder="¿Cómo podemos ayudarte o por qué podemos orar?" rows="3" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
-                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg">
-                    Enviar mensaje
+                <input type="text" id="contactName" placeholder="Tu nombre" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <input type="text" id="contactInfo" placeholder="Tu WhatsApp o correo para contactarte" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright">
+                <textarea id="contactMessage" placeholder="¿Cómo podemos ayudarte o por qué podemos orar?" rows="3" required class="w-full bg-[#0b1329] border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-bright"></textarea>
+                <button type="submit" class="w-full bg-gold hover:bg-gold-bright text-navy font-extrabold py-3 rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar mensaje por WhatsApp
                 </button>
             </form>
         </div>
@@ -442,6 +442,14 @@
     </div>
 
     <script>
+        // ==================== CONFIGURACIÓN DE WHATSAPP ====================
+        const WHATSAPP_NUMBER = '529992154401';
+
+        function openWhatsAppWithMessage(message) {
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
         // ==================== DATOS INICIALES ====================
 
         // Lista de eventos (solo se modifica aquí en el código fuente)
@@ -499,7 +507,7 @@
                 icon: 'fa-solid fa-shield-halved',
                 accent: 'royal',
                 shortDesc: 'Crecemos juntos como hombres íntegros que aman a Dios, sirven a su familia y bendicen nuestra ciudad.',
-                schedule: 'Sábados · 8:00 hrs',
+                schedule: 'Sábados · 8:00 a.m.',
                 location: 'Comunidad de Fe — Mérida',
                 leader: 'Ministerio de Varones · CDF Mérida'
             },
@@ -689,17 +697,44 @@
         function handleGroupJoin(event) {
             event.preventDefault();
             const name = document.getElementById('joinName').value.trim();
-            const groupName = currentGroupSelected ? currentGroupSelected.name : 'el grupo';
+            const contact = document.getElementById('joinPhone').value.trim();
+            const extraMsg = document.getElementById('joinMsg').value.trim();
+
+            const groupName = currentGroupSelected ? currentGroupSelected.name : 'Grupo Pequeño';
+            const groupSchedule = currentGroupSelected ? currentGroupSelected.schedule : '';
+
+            const lines = [
+                'Hola Comunidad de Fe Mérida, quiero solicitar información / unirme a un grupo:',
+                `• Grupo: ${groupName}`,
+                groupSchedule ? `• Horario: ${groupSchedule}` : '',
+                `• Nombre: ${name}`,
+                `• Contacto para responderle: ${contact}`,
+                extraMsg ? `• Mensaje/Pregunta: ${extraMsg}` : ''
+            ].filter(Boolean);
+
+            openWhatsAppWithMessage(lines.join('\n'));
             event.target.reset();
             closeModal('groupModal');
-            showToast(`¡Gracias ${name}! Tu solicitud para ${groupName} fue enviada.`);
+            showToast(`Abriendo WhatsApp para tu solicitud en ${groupName}...`);
         }
 
         function handleContactSubmit(event) {
             event.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const contact = document.getElementById('contactInfo').value.trim();
+            const msg = document.getElementById('contactMessage').value.trim();
+
+            const lines = [
+                'Hola Comunidad de Fe Mérida, me gustaría ponerme en contacto:',
+                `• Nombre: ${name}`,
+                `• Contacto para responderle: ${contact}`,
+                `• Mensaje: ${msg}`
+            ];
+
+            openWhatsAppWithMessage(lines.join('\n'));
             event.target.reset();
             closeModal('contactModal');
-            showToast('¡Mensaje enviado! Nos pondremos en contacto pronto.');
+            showToast('Abriendo WhatsApp para enviar tu mensaje...');
         }
 
         function shareEvent(id) {
